@@ -45,15 +45,16 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 16px; min-height: 62px;
     }
-    .top-bar-brand { display: flex; flex-direction: column; align-items: flex-start; }
+    .top-bar-brand { display: flex; flex-direction: column; align-items: flex-end; }
     .top-bar-brand img {
-      height: 46px; width: auto; display: block;
-      mix-blend-mode: screen; opacity: 0.95;
+      height: 41px; width: auto; display: block;
+      opacity: 1;
     }
     .top-bar-nmls {
       font-size: 0.58rem; font-weight: 400;
       letter-spacing: 0.16em; color: rgba(255,255,255,0.45);
       text-transform: uppercase; margin-top: 2px;
+      margin-right: -0.16em; /* cancel trailing letter-spacing so the 3 lines up with the logo edge */
     }
     .top-bar-phone { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .top-bar-phone svg { color: var(--gold); flex-shrink: 0; }
@@ -63,7 +64,7 @@
     }
     .top-bar-phone a:hover { color: var(--gold-lt); }
     @media (max-width: 480px) {
-      .top-bar-brand img { height: 36px; }
+      .top-bar-brand img { height: 32px; }
       .top-bar-phone a { font-size: 0.8rem; }
     }
 
@@ -463,8 +464,15 @@
     .footer-link-item { display: flex; align-items: center; gap: 11px; text-decoration: none; font-size: 0.82rem; font-weight: 300; color: var(--text-mid); transition: color 0.18s; }
     .footer-link-item:hover { color: var(--gold-lt); }
     .footer-link-item svg { flex-shrink: 0; color: var(--gold); }
-    .footer-barrett-logo { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-dark); }
-    .footer-barrett-logo img { height: 28px; width: auto; mix-blend-mode: screen; opacity: 0.7; }
+    .footer-logo-col { display: flex; align-items: center; justify-content: flex-start; }
+    .footer-logo { display: block; width: 100%; max-width: 340px; height: auto; }
+    @media (min-width: 960px) {
+      .footer-cols { grid-template-columns: 1.35fr 1fr 1fr; }
+      .footer-logo-col { justify-content: flex-end; }
+    }
+    @media (min-width: 640px) and (max-width: 959px) {
+      .footer-logo-col { grid-column: 1 / -1; }
+    }
     .footer-bottom { padding-top: 24px; border-top: 1px solid var(--border-dark); }
     .footer-legal-row { font-size: 0.68rem; font-weight: 300; color: var(--text-muted); letter-spacing: 0.04em; }
 
