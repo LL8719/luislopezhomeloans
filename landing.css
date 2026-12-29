@@ -394,6 +394,7 @@
       cursor: pointer;
     }
     .sms-consent-label span { flex: 1; }
+    .sms-consent-label + .sms-consent-label { margin-top: 12px; }
     .sms-consent-links {
       display: flex;
       flex-wrap: wrap;
